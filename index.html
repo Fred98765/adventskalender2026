@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adventskalender</title>
+<meta name="theme-color" content="#0f1b33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Advent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<canvas id="schnee" aria-hidden="true"></canvas>
+
+<main>
+  <header>
+    <h1 id="titel">Adventskalender</h1>
+    <p id="status" class="status"></p>
+  </header>
+
+  <section id="install" class="install" hidden>
+    <button class="zu klein-zu" id="installZu" aria-label="Ausblenden">×</button>
+    <p class="install-titel">📲 Als App aufs Handy holen</p>
+    <ol id="installSchritte"></ol>
+    <button id="installKnopf" class="knopf" hidden>Jetzt installieren</button>
+  </section>
+
+  <section class="leiste" aria-label="Lösungsleiste">
+    <div id="leiste"></div>
+    <p id="leisteInfo" class="klein"></p>
+  </section>
+
+  <section id="raster" class="raster" aria-label="Türchen"></section>
+
+  <footer>
+    <button id="hilfeKnopf" class="link">So funktioniert's</button>
+    <button id="tonKnopf" class="link"></button>
+    <span id="vorschauInfo" class="vorschau" hidden></span>
+  </footer>
+</main>
+
+<!-- Türchen-Dialog -->
+<div id="dialog" class="dialog" hidden>
+  <div class="karte" role="dialog" aria-modal="true" aria-labelledby="dTitel">
+    <button class="zu" id="dZu" aria-label="Schließen">×</button>
+    <h2 id="dTitel"></h2>
+    <p id="dSonntag" class="sonntag" hidden>🕯️ Adventssonntag – dieser Buchstabe ist ein Wortanfang!</p>
+    <div class="video" id="dVideoBox">
+      <div id="dVideo"></div>
+      <div class="fluegel links" aria-hidden="true"><span id="dFlNr"></span></div>
+      <div class="fluegel rechts" aria-hidden="true"><span>✦</span></div>
+      <button id="dNochmal" class="nochmal" hidden>▶ Nochmal ansehen</button>
+    </div>
+    <p class="ytlink"><a id="dLink" target="_blank" rel="noopener">Video startet nicht? Auf YouTube ansehen ↗</a></p>
+    <div id="dFrage">
+      <label for="dEingabe">Was ist das?</label>
+      <form id="dForm" class="eingabe" autocomplete="off">
+        <input id="dEingabe" type="text" autocapitalize="sentences" autocorrect="off" spellcheck="false" placeholder="Gegenstand eingeben …" enterkeyhint="done">
+        <button type="submit">Prüfen</button>
+      </form>
+      <p id="dMeldung" class="meldung"></p>
+      <p id="dTipp" class="tipp" hidden></p>
+    </div>
+    <div id="dGeloest" class="geloest" hidden>
+      <div class="grossbuchstabe" id="dBuchstabe"></div>
+      <p id="dAntwort"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Hilfe -->
+<div id="hilfe" class="dialog" hidden>
+  <div class="karte" role="dialog" aria-modal="true">
+    <button class="zu" data-zu aria-label="Schließen">×</button>
+    <h2 id="hTitel">So funktioniert's</h2>
+    <div id="hVideoBox" class="video" hidden><iframe id="hVideo" title="Willkommensvideo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p class="ytlink"><a id="hLink" target="_blank" rel="noopener" hidden>Video startet nicht? Auf YouTube ansehen ↗</a></p>
+    <ul class="hilfeliste">
+      <li>Jeden Tag lässt sich ein Türchen öffnen. Dahinter ist ein Video mit einem Gegenstand.</li>
+      <li>Anders als normale Adventskalender hat dieser <b>25 Türchen</b> – sonst passen die Buchstaben nicht 😉</li>
+      <li>Tippe ein, was du siehst. Ist es richtig, wandert der <b>Anfangsbuchstabe</b> in die Leiste oben.</li>
+      <li>An den <b>Adventssonntagen</b> 🕯️ kommt ein Wortanfang – der rastet fest ein.</li>
+      <li>Alle anderen Buchstaben sind durcheinander. <b>Tippe einen Buchstaben an und dann ein anderes Feld</b>, um sie zu tauschen.</li>
+      <li>Nach 3 falschen Versuchen gibt es einen Tipp.</li>
+      <li>Wer alle Buchstaben richtig sortiert, entdeckt die Weihnachtsüberraschung! 🎁</li>
+    </ul>
+    <button class="knopf voll" data-zu>Los geht's!</button>
+  </div>
+</div>
+
+<!-- Schluss -->
+<div id="schluss" class="dialog" hidden>
+  <div class="karte festlich" role="dialog" aria-modal="true">
+    <button class="zu" data-zu aria-label="Schließen">×</button>
+    <p class="gross">🎉</p>
+    <h2 id="sLoesung"></h2>
+    <p id="sText"></p>
+    <button id="sAudio" class="knopf" hidden>🔊 Nochmal anhören</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<canvas id="konfetti" aria-hidden="true"></canvas>
+
+<script src="daten.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
