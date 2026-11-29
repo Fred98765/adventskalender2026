@@ -235,3 +235,6 @@ label { font-weight: 600; display: block; margin-bottom: 6px; }
 #sAudio { margin-top: 14px; padding: 12px 18px; }
 #leisteInfo { cursor: default; }
 .leiste.richtig #leisteInfo { cursor: pointer; text-decoration: underline; }
+footer a.link { display: inline-block; }
+.erinnerung-hinweis { font-size: 14px; background: #eef4ff; border-radius: 10px; padding: 8px 10px; margin: 8px 0 0; }
+.erinnerung-hinweis a { color: var(--rot); font-weight: 600; }
