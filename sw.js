@@ -1,6 +1,6 @@
 // Speichert die App auf dem Handy, damit sie auch ohne Netz startet.
 // Bei jeder Änderung an der App die Versionsnummer erhöhen.
-const VERSION = "advent-v23";
+const VERSION = "advent-v24";
 const DATEIEN = ["./", "index.html", "stil.css", "app.js", "daten.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {

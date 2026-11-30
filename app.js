@@ -143,7 +143,9 @@
       S.done = true; save(); renderBar(); konfetti();
       spieleSchlussAudio(); // direkt im Tipp starten, sonst blockieren Handys den Ton
       setTimeout(showFinal, 700);
+      return true;
     }
+    return false;
   }
   function showFinal() {
     $("sLoesung").textContent = WORDS.join(" ");
@@ -215,6 +217,26 @@
         });
       };
       ding(1318.5, 0); ding(1760, 0.14); ding(2093, 0.28);
+    } catch (e) {}
+  }
+  // Erfolgs-Klang: kurzes aufsteigendes Xylofon-Arpeggio (C–E–G–C)
+  function erfolg() {
+    if (!tonAn()) return;
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === "suspended") audio.resume();
+      const out = audio.createGain(); out.gain.value = 0.13; out.connect(audio.destination);
+      [[1046.5, 0, .35], [1318.5, .09, .35], [1568, .18, .35], [2093, .27, .9]].forEach(([f, t0, d]) => {
+        [[1, 1, "triangle"], [4, .18, "sine"]].forEach(([m, a, typ]) => {
+          const o = audio.createOscillator(), g = audio.createGain();
+          o.type = typ; o.frequency.value = f * m;
+          const t = audio.currentTime + t0, dd = d / Math.sqrt(m);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(a, t + 0.006);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dd);
+          o.connect(g); g.connect(out); o.start(t); o.stop(t + dd + 0.05);
+        });
+      });
     } catch (e) {}
   }
   function tonKnopf() { $("tonKnopf").textContent = tonAn() ? "🔔 Ton an" : "🔕 Ton aus"; }
@@ -335,7 +357,8 @@
     lastNew = placeTile(day);
     save(); fillDoor(); renderGrid(); renderBar();
     if (!revealed) konfetti(day);
-    checkSolution();
+    // Erfolgs-Klang nur, wenn nicht gerade das ganze Rätsel gelöst wurde (dann spricht die Sprachnachricht)
+    if (!checkSolution() && !revealed) erfolg();
   }
   $("dForm").addEventListener("submit", (e) => {
     e.preventDefault();
