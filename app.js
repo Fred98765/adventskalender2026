@@ -357,8 +357,8 @@
     lastNew = placeTile(day);
     save(); fillDoor(); renderGrid(); renderBar();
     if (!revealed) konfetti(day);
-    // Erfolgs-Klang nur, wenn nicht gerade das ganze Rätsel gelöst wurde (dann spricht die Sprachnachricht)
-    if (!checkSolution() && !revealed) erfolg();
+    if (!revealed) erfolg();
+    checkSolution();
   }
   $("dForm").addEventListener("submit", (e) => {
     e.preventDefault();
